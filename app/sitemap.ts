@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getGuides } from "@/lib/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -7,15 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    {
-      url: "https://fairinterviews.org/guides/types-of-interviews",
-      changeFrequency: "monthly",
+    ...getGuides().map(({ slug, date }) => ({
+      url: `https://fairinterviews.org/guides/${slug}`,
+      lastModified: new Date(date),
+      changeFrequency: "monthly" as const,
       priority: 0.7,
-    },
-    {
-      url: "https://fairinterviews.org/guides/structured-vs-unstructured-interviews",
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    })),
   ];
 }
